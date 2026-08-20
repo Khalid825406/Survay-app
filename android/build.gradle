@@ -15,7 +15,21 @@ buildscript {
         classpath("com.android.tools.build:gradle")
         classpath("com.facebook.react:react-native-gradle-plugin")
         classpath("org.jetbrains.kotlin:kotlin-gradle-plugin")
+        classpath("com.google.gms:google-services:4.4.2")
     }
 }
 
 apply plugin: "com.facebook.react.rootproject"
+
+// react-native-google-mobile-ads pulls in play-services-ads 25.4.0, whose AAR
+// was compiled with Kotlin metadata newer than this project's Kotlin compiler
+// (2.1.20) can read. Force an older play-services-ads release that's Kotlin
+// 2.1-compatible instead of bumping the whole project's Kotlin version (that
+// broke compilation of several unrelated native modules).
+allprojects {
+    configurations.all {
+        resolutionStrategy {
+            force "com.google.android.gms:play-services-ads:25.2.0"
+        }
+    }
+}

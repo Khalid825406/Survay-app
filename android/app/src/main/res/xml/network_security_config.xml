@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Android release builds block plain HTTP by default. The backend has no
+  HTTPS cert yet (local LAN dev server), so cleartext is allowed for that one
+  IP only — every other domain still falls back to the default HTTPS-only
+  policy. Remove this once the backend is deployed behind HTTPS.
+-->
+<network-security-config>
+    <domain-config cleartextTrafficPermitted="true">
+        <domain includeSubdomains="false">192.168.1.9</domain>
+        <domain includeSubdomains="false">localhost</domain>
+        <domain includeSubdomains="false">127.0.0.1</domain>
+    </domain-config>
+</network-security-config>
